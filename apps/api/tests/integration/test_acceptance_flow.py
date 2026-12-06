@@ -142,7 +142,8 @@ async def test_section_five_acceptance_flow(client: AsyncClient) -> None:
     audit = await client.get("/v1/audit-events", headers=owner_one_headers)
     assert audit.status_code == 200
     decisions = [entry["decision"] for entry in audit.json()]
-    assert decisions == ["ALLOW", "REQUIRE_APPROVAL", "APPROVED", "DENY"]
+    # The audit endpoint contract is newest-first.
+    assert decisions == ["DENY", "APPROVED", "REQUIRE_APPROVAL", "ALLOW"]
 
     signup_two = await client.post(
         "/v1/auth/signup",
