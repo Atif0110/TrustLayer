@@ -20,6 +20,8 @@ Issues a new short-lived access token from the httpOnly refresh cookie.
 
 Clears the refresh cookie for the current browser session.
 
+Refresh cookies are `Secure` by default in production and non-Secure for local development. Set `TRUSTLAYER_COOKIE_SECURE` explicitly when the deployment is behind a TLS-terminating proxy.
+
 ## `POST /v1/agents`
 
 Creates an organization-scoped agent owned by the authenticated user.
@@ -58,16 +60,16 @@ Evaluates the active organization policy for an agent action, persists the autho
 
 ## `GET /v1/approvals`
 
-Lists pending approval requests for the authenticated user's organization.
+Lists pending approval requests for the authenticated user's organization. Expired requests are omitted, and decision handlers serialize concurrent decisions for the same request.
 
 ## `POST /v1/approvals/{approval_id}/approve`
 
-Approves a pending request for the authenticated user's organization and appends an audit event.
+Approves a pending request for the authenticated user's organization and appends an audit event. The path parameter must be a UUID.
 
 ## `POST /v1/approvals/{approval_id}/deny`
 
-Deny a pending request for the authenticated user's organization and append an audit event.
+Deny a pending request for the authenticated user's organization and append an audit event. The path parameter must be a UUID.
 
 ## `GET /v1/audit-events`
 
-Returns append-only audit events for the authenticated user's organization in time order.
+Returns the newest append-only audit events for the authenticated user's organization. Use `?limit=100` to choose 1–500 events; the default is 100.

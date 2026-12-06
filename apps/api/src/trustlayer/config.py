@@ -1,4 +1,4 @@
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     )
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    @model_validator(mode="after")
+    def set_environment_cookie_default(self) -> "Settings":
+        if "cookie_secure" not in self.model_fields_set:
+            self.cookie_secure = self.environment.lower() == "production"
+        return self
 
 
 settings = Settings()

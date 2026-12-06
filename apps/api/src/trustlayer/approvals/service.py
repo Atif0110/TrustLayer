@@ -21,6 +21,7 @@ async def list_pending_approvals(
         .where(
             AuthorizationRequest.organization_id == user.organization_id,
             ApprovalRequest.status == ApprovalStatus.pending,
+            ApprovalRequest.expires_at > datetime.now(UTC),
         )
         .order_by(ApprovalRequest.requested_at)
     )
@@ -29,7 +30,7 @@ async def list_pending_approvals(
 
 async def decide_approval(
     *,
-    approval_id: str,
+    approval_id: UUID,
     user: User,
     session: AsyncSession,
     approve: bool,
@@ -41,9 +42,10 @@ async def decide_approval(
         select(ApprovalRequest)
         .join(AuthorizationRequest)
         .where(
-            ApprovalRequest.id == UUID(approval_id),
+            ApprovalRequest.id == approval_id,
             AuthorizationRequest.organization_id == user.organization_id,
         )
+        .with_for_update()
     )
     if approval is None:
         raise LookupError("approval not found")

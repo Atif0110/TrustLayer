@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -31,7 +33,7 @@ async def list_approvals_route(
 
 @router.post("/{approval_id}/approve", response_model=ApprovalActionResponse)
 async def approve_route(
-    approval_id: str,
+    approval_id: UUID,
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ) -> ApprovalActionResponse:
@@ -52,7 +54,7 @@ async def approve_route(
 
 @router.post("/{approval_id}/deny", response_model=ApprovalActionResponse)
 async def deny_route(
-    approval_id: str,
+    approval_id: UUID,
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ) -> ApprovalActionResponse:
