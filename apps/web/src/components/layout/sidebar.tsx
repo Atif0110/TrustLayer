@@ -35,7 +35,10 @@ export function Sidebar({ current }: SidebarProps): ReactElement {
     <aside className="sidebar">
       <div className="sidebar__brand">
         <span className="sidebar__mark">TL</span>
-        <span className="sidebar__name">TrustLayer</span>
+        <span className="sidebar__brand-copy">
+          <span className="sidebar__name">TrustLayer</span>
+          <span className="sidebar__descriptor">Policy control plane</span>
+        </span>
       </div>
       <nav className="sidebar__nav" aria-label="Primary">
         {ITEMS.map((item) => {

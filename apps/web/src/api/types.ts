@@ -101,6 +101,21 @@ export type CreatePolicyResponse = {
   version: number;
 };
 
+export type AuthorizationCheckRequest = {
+  agent_id: string;
+  action: string;
+  resource: string;
+  context: Record<string, string | number | boolean>;
+};
+
+export type AuthorizationCheckResponse = {
+  decision: Decision;
+  reason: string;
+  policy_version: number;
+  request_id: string;
+  approval_request_id: string | null;
+};
+
 export type PendingApproval = {
   id: string;
   request_id: string;

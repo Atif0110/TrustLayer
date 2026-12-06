@@ -47,6 +47,38 @@ describe("api client", () => {
     expect(init.body).toBe(JSON.stringify({ email: "owner@example.com", password: "supersecret12" }));
   });
 
+  it("posts an authorization check with its agent, resource, and context", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        decision: "ALLOW",
+        reason: "matched policy rule",
+        policy_version: 2,
+        request_id: "request-1",
+        approval_request_id: null,
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await api.checkAuthorization({
+      agent_id: "agent-1",
+      action: "refund.create",
+      resource: "refund_50",
+      context: { amount: 50, currency: "USD" },
+    });
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toContain("/v1/authorization/check");
+    expect(init.method).toBe("POST");
+    expect(init.body).toBe(JSON.stringify({
+      agent_id: "agent-1",
+      action: "refund.create",
+      resource: "refund_50",
+      context: { amount: 50, currency: "USD" },
+    }));
+  });
+
   it("retries once after refreshing the access token", async () => {
     writeSession({
       accessToken: "expired-token",

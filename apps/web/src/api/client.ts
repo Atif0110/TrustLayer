@@ -4,6 +4,8 @@ import type {
   Agent,
   AgentKey,
   AgentKeyIssueResponse,
+  AuthorizationCheckRequest,
+  AuthorizationCheckResponse,
   ApprovalActionResponse,
   AuditEvent,
   CreateAgentRequest,
@@ -153,6 +155,12 @@ export const api = {
   },
   createPolicy(body: CreatePolicyRequest): Promise<CreatePolicyResponse> {
     return apiRequest<CreatePolicyResponse>("/v1/policies", {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  },
+  checkAuthorization(body: AuthorizationCheckRequest): Promise<AuthorizationCheckResponse> {
+    return apiRequest<AuthorizationCheckResponse>("/v1/authorization/check", {
       method: "POST",
       body: JSON.stringify(body),
     });

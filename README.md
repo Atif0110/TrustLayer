@@ -14,6 +14,7 @@ TrustLayer is a real authorization API for AI agents, with a minimal dashboard a
 - Multi-tenant organization isolation
 - Agent-scoped machine credentials with rotation and revocation
 - React dashboard that reads and writes the live API
+- Dashboard authorization simulator that evaluates the active policy and refreshes the approval queue and audit log after each check
 - Demo seed and demo-agent scripts
 - Backend unit and integration tests
 - Frontend tests, type checking, and production build
