@@ -10,6 +10,7 @@ import { Input } from "../../components/primitives/input";
 type DraftRule = {
   key: string;
   action: string;
+  resource: string;
   amountMode: "none" | "lte" | "gt";
   amount: string;
   then: Decision;
@@ -19,6 +20,7 @@ function newDraft(): DraftRule {
   return {
     key: crypto.randomUUID(),
     action: "",
+    resource: "",
     amountMode: "none",
     amount: "",
     then: "ALLOW",
@@ -28,6 +30,9 @@ function newDraft(): DraftRule {
 function toPolicyRules(drafts: DraftRule[]): PolicyRule[] {
   return drafts.map((draft) => {
     const condition: PolicyRule["if"] = { action: draft.action.trim() };
+    if (draft.resource.trim()) {
+      condition.resource = draft.resource.trim();
+    }
     if (draft.amountMode !== "none" && draft.amount !== "") {
       const amount = Number(draft.amount);
       if (draft.amountMode === "lte") {
@@ -72,7 +77,7 @@ export function PolicyEditorPage(): ReactElement {
   return (
     <Card title="New policy">
       <p className="hint">
-        Rules are evaluated top to bottom. First match wins. If nothing matches, the engine denies.
+        Rules are evaluated top to bottom. Action is required; resource is an optional exact match. The first match wins. If nothing matches, the engine denies.
       </p>
       <form className="form" onSubmit={(event) => void onSubmit(event)}>
         <Input
@@ -96,6 +101,15 @@ export function PolicyEditorPage(): ReactElement {
                 value={rule.action}
                 onChange={(event) => {
                   updateRule(rule.key, { action: event.target.value });
+                }}
+              />
+              <Input
+                label="Resource (optional exact match)"
+                name={`resource-${rule.key}`}
+                placeholder="refund_123"
+                value={rule.resource}
+                onChange={(event) => {
+                  updateRule(rule.key, { resource: event.target.value });
                 }}
               />
               <label className="field">

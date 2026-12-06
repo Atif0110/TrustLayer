@@ -59,7 +59,7 @@ async def check_authorization(
     if policy is None:
         raise RuntimeError("no active policy")
 
-    decision, reason = evaluate(policy.rules, action, context)
+    decision, reason = evaluate(policy.rules, action, context, resource=resource)
     request_id = f"req_{secrets.token_hex(5)}"
     approval_request_id: str | None = None
 
@@ -91,8 +91,8 @@ async def check_authorization(
     session.add(
         AuditLog(
             organization_id=principal.organization_id,
-            actor_type="agent",
-            actor_id=str(agent.id),
+            actor_type=principal.actor_type,
+            actor_id=principal.actor_id,
             action=action,
             resource=resource,
             decision=decision,

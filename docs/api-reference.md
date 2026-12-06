@@ -18,9 +18,9 @@ Issues a new short-lived access token from the httpOnly refresh cookie.
 
 ## `POST /v1/auth/logout`
 
-Clears the refresh cookie for the current browser session.
+Clears the refresh cookie in this browser. Refresh tokens are stateless, so a token copied before logout remains valid until it expires; logout does not revoke it server-side.
 
-Refresh cookies are `Secure` by default in production and non-Secure for local development. Set `TRUSTLAYER_COOKIE_SECURE` explicitly when the deployment is behind a TLS-terminating proxy.
+Refresh cookies are `Secure` by default in production and non-Secure for local development. Production rejects an insecure cookie setting and placeholder or short JWT secrets.
 
 ## `POST /v1/agents`
 
@@ -50,13 +50,15 @@ Revokes one existing agent key without creating a replacement.
 
 Creates a new active policy version for the authenticated user's organization.
 
+Rules match an action and can optionally require an exact `resource` value or a numeric context threshold such as `amount_lte` or `amount_gt`. Rules are checked from top to bottom; the first match decides, and no match returns `DENY`.
+
 ## `GET /v1/policies`
 
 Lists policy versions for the authenticated user's organization, newest first.
 
 ## `POST /v1/authorization/check`
 
-Evaluates the active organization policy for an agent action, persists the authorization request, optionally creates an approval request, and appends an audit log row in the same transaction.
+Evaluates the active organization policy for an agent action and resource, persists the authorization request, optionally creates an approval request, and appends an audit log row in the same transaction. Audit actor fields identify whether the request used an agent key or a user access token.
 
 ## `GET /v1/approvals`
 

@@ -4,13 +4,21 @@ from collections.abc import Mapping
 
 
 def matches_condition(
-    condition: Mapping[str, object], *, action: str, context: Mapping[str, object]
+    condition: Mapping[str, object],
+    *,
+    action: str,
+    resource: str | None = None,
+    context: Mapping[str, object],
 ) -> bool:
     if condition.get("action") != action:
         return False
 
     for key, expected in condition.items():
         if key == "action":
+            continue
+        if key == "resource":
+            if expected != resource:
+                return False
             continue
         if key.endswith("_lte"):
             actual = context.get(key[:-4])

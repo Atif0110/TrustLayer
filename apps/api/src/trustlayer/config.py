@@ -31,8 +31,18 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def set_environment_cookie_default(self) -> "Settings":
+        production = self.environment.lower() == "production"
         if "cookie_secure" not in self.model_fields_set:
-            self.cookie_secure = self.environment.lower() == "production"
+            self.cookie_secure = production
+        if production:
+            if not self.cookie_secure:
+                raise ValueError("TRUSTLAYER_COOKIE_SECURE must be true in production")
+            secret = self.jwt_secret.strip().lower()
+            if len(secret) < 32 or secret.startswith(("replace-with", "change-me", "your-secret")):
+                raise ValueError(
+                    "TRUSTLAYER_JWT_SECRET must be a non-placeholder secret of at least "
+                    "32 characters in production"
+                )
         return self
 
 

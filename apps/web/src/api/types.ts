@@ -73,6 +73,7 @@ export type CreateAgentResponse = {
 
 export type PolicyRuleCondition = {
   action: string;
+  resource?: string;
   amount_lte?: number;
   amount_gt?: number;
 };

@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-trustlayer}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trustlayer}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -29,7 +29,7 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "${TRUSTLAYER_API_PORT:-8000}:8000"
+      - "127.0.0.1:${TRUSTLAYER_API_PORT:-8000}:8000"
     command: ["sh", "-c", "uv run alembic -c /app/alembic.ini upgrade head && uv run uvicorn trustlayer.main:app --host 0.0.0.0 --port 8000"]
 
   web:
@@ -40,7 +40,7 @@ services:
     depends_on:
       - api
     ports:
-      - "${TRUSTLAYER_WEB_PORT:-5173}:5173"
+      - "127.0.0.1:${TRUSTLAYER_WEB_PORT:-5173}:5173"
     command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
 
 volumes:

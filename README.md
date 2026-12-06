@@ -6,6 +6,7 @@ TrustLayer is a real authorization API for AI agents, with a minimal dashboard a
 
 - FastAPI + PostgreSQL authorization API
 - First-match policy engine with default DENY
+- Optional exact resource matching and numeric context conditions
 - ALLOW, DENY, and REQUIRE_APPROVAL authorization decisions
 - Approval queue for REQUIRE_APPROVAL
 - Approval expiration and explicit approve/reject actions
@@ -263,6 +264,8 @@ The signup/login rate limiter is intentionally in-memory for this MVP.
 It protects a single API instance but does not coordinate rate-limit state across multiple replicas.
 
 A production multi-instance deployment should replace the in-memory limiter with shared state.
+
+Refresh tokens are stateless JWTs. Logout clears the browser cookie but cannot revoke a copied token before its configured expiry.
 
 ---
 

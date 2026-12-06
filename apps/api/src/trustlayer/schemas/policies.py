@@ -9,6 +9,7 @@ DecisionType = str
 
 class PolicyRuleCondition(BaseModel):
     action: str = Field(min_length=1, max_length=200)
+    resource: str | None = Field(default=None, min_length=1, max_length=500)
     amount_lte: int | float | None = None
     amount_gt: int | float | None = None
 
