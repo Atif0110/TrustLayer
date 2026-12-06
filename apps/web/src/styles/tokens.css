@@ -15,9 +15,9 @@
   --color-allow-bg: #f0fdf4;
   --color-deny-bg: #fef2f2;
   --color-approval-bg: #fffbeb;
-  --font-heading: "Segoe UI", "Helvetica Neue", sans-serif;
-  --font-body: "Segoe UI", "Helvetica Neue", sans-serif;
-  --font-mono: "Cascadia Code", "SFMono-Regular", "Consolas", monospace;
+  --font-heading: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Code", "SFMono-Regular", "Consolas", monospace;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
